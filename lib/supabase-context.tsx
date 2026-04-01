@@ -583,7 +583,7 @@ export function SupabaseProvider({ children }: { children: ReactNode }) {
             dispatch({
               type: "ADD_LOG",
               payload: {
-                id: crypto.randomUUID(),
+                id: (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)),
                 timestamp: new Date(),
                 type: "warning",
                 message: `Schema discovery blocked: ${hint}. Use Bruteforce to discover tables.`,
@@ -596,7 +596,7 @@ export function SupabaseProvider({ children }: { children: ReactNode }) {
           dispatch({
             type: "ADD_LOG",
             payload: {
-              id: crypto.randomUUID(),
+              id: (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)),
               timestamp: new Date(),
               type: "warning",
               message: "Schema discovery request failed. Use Bruteforce to discover tables.",
@@ -623,7 +623,7 @@ export function SupabaseProvider({ children }: { children: ReactNode }) {
           })
 
           const logEntry: LogEntry = {
-            id: crypto.randomUUID(),
+            id: (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)),
             timestamp: new Date(),
             type: "info",
             message: `Auth event: ${event}`,
